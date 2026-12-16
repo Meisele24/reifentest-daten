@@ -22,3 +22,9 @@ Dafür muss das Repository **öffentlich** sein (es enthält nur Testergebnisse)
 ## Aktualisieren
 Neuen Test als Objekt in `tests` ergänzen, `version` und `updated` auf das heutige Datum setzen.
 Nur vollständige, veröffentlichte Ergebnislisten aus seriösen Quellen (ADAC/ÖAMTC, AUTO BILD, auto motor und sport, ACE/GTÜ) eintragen, Quelle in `url`.
+
+## App-Updates (Ordner `app/`)
+Die Apps prüfen beim Start `app/version.json`. Ist dort eine höhere Version eingetragen, bieten sie das Update an:
+Windows lädt `Reifentest-Vergleich-Setup.exe` und installiert still, Android lädt `Reifentest.apk` und öffnet den Installationsdialog.
+Neue Version veröffentlichen: Dateien in `app/` ersetzen, in `version.json` Version (Android: `versionCode` erhöhen), `sha256` und `notes` anpassen.
+Die APK muss immer mit demselben Schlüssel signiert sein.

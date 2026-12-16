@@ -1,0 +1,5 @@
+{
+  "notes": "Neu in 1.2: Die App aktualisiert sich ab jetzt automatisch.",
+  "windows": {"version": "1.2.0", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe", "sha256": "7e7d9b37bd61062008da1e24b1e500d5ebc453614ae2855d459fbe285129800f"},
+  "android": {"versionCode": 3, "versionName": "1.2", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk", "sha256": "2871180560f8663da4f0beaee5202cb053e8116d2c4d318252482d2046c9a3d9"}
+}
