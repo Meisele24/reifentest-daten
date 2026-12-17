@@ -1,14 +1,14 @@
 {
-  "notes": "Händlerportal-Knopf (z.B. Micon): Adresse wird jetzt auch mit großem HTTPS oder ohne https:// erkannt.",
+  "notes": "Rechnungen und Angebote werden in Google Drive jetzt in Jahresordnern abgelegt (z.B. Rechnungen/2026).",
   "windows": {
-    "version": "1.9.1",
+    "version": "1.9.2",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "89d532c7f4c0a2967ceb3ff12005aef9f0b80e6c6e2b9b045747a838f420fc5b"
+    "sha256": "31b91e0f7b09b9dcb424aa97eba36eeba8224d79a52389a0679928788d43a6c4"
   },
   "android": {
-    "versionCode": 12,
-    "versionName": "2.1",
+    "versionCode": 13,
+    "versionName": "2.2",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "d2e8c1bf20f1f82c5103c28de6da86df3b730e9bbfb1707f627d3eb7cefd0912"
+    "sha256": "96628069dbdca10d1af03ad478dd5aaf84ea8c8fd6300b9fc0e74f2889987071"
   }
 }
