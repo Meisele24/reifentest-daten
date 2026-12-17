@@ -1,14 +1,14 @@
 {
-  "notes": "Neu: Gewinn in der Übersicht. Einkaufspreis je Rechnungsposition (nur intern) und Ausgabenliste.",
+  "notes": "Neu: Knopf zum Händlerportal (z.B. Micon) bei jedem Reifen. Öffnet das Portal und kopiert die Größe zum Einfügen.",
   "windows": {
-    "version": "1.8.0",
+    "version": "1.9.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "2ed7cd11731389ebc14c834b7f49d7aa252a6c6996462b4e25be3ea7edae0cc5"
+    "sha256": "ab99000cb86523625f03137e51465907dde6ce957d1fff5a5490bca3fcb11023"
   },
   "android": {
-    "versionCode": 10,
-    "versionName": "1.9",
+    "versionCode": 11,
+    "versionName": "2.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "e08a2a18c70cf685801091c32586ec189971acad90ffe23f9edb99a6786f39f1"
+    "sha256": "a50baf66403d42bcea869e1e92d49c058e8c652565fd687c6f7204a1982c5089"
   }
 }
