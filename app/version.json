@@ -1,14 +1,14 @@
 {
-  "notes": "Neu: Knopf zum Händlerportal (z.B. Micon) bei jedem Reifen. Öffnet das Portal und kopiert die Größe zum Einfügen.",
+  "notes": "Händlerportal-Knopf (z.B. Micon): Adresse wird jetzt auch mit großem HTTPS oder ohne https:// erkannt.",
   "windows": {
-    "version": "1.9.0",
+    "version": "1.9.1",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "ab99000cb86523625f03137e51465907dde6ce957d1fff5a5490bca3fcb11023"
+    "sha256": "89d532c7f4c0a2967ceb3ff12005aef9f0b80e6c6e2b9b045747a838f420fc5b"
   },
   "android": {
-    "versionCode": 11,
-    "versionName": "2.0",
+    "versionCode": 12,
+    "versionName": "2.1",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "a50baf66403d42bcea869e1e92d49c058e8c652565fd687c6f7204a1982c5089"
+    "sha256": "d2e8c1bf20f1f82c5103c28de6da86df3b730e9bbfb1707f627d3eb7cefd0912"
   }
 }
