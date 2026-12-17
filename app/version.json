@@ -1,5 +1,5 @@
 {
-  "notes": "Neu in 1.4: Angebote und Rechnungen mit PDF-Ablage in Google Drive und E-Mail-Entwurf in Gmail.",
-  "windows": {"version": "1.4.0", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe", "sha256": "a7b5106be822e86a19097a760f2a43f1138bb69951e1fd2ccd05e772f7334989"},
-  "android": {"versionCode": 5, "versionName": "1.4", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk", "sha256": "d57cbc4d699033c17d5cfe011faaaa5d12acf8dac3dd204da9dbb43e183b8b50"}
+  "notes": "Neu in 1.5: Angebote und Rechnungen im Layout deiner bisherigen Rechnung, mit Anrede und Textzeilen.",
+  "windows": {"version": "1.5.0", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe", "sha256": "78e9158ed7f71857b83a76afa25c8a4cc12564ee2a51f80de1d61c9ec1bb69f9"},
+  "android": {"versionCode": 6, "versionName": "1.5", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk", "sha256": "7d454d45889edd6a71fecc441073138067b607027fb3e78f886f9f4c718ab55f"}
 }
