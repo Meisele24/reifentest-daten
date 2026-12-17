@@ -1,14 +1,14 @@
 {
-  "notes": "Neu: Reiter Übersicht mit Monatsbelegen, Jahresdiagramm und CSV-Export für den Steuerberater.",
+  "notes": "Neu: Gewinn in der Übersicht. Einkaufspreis je Rechnungsposition (nur intern) und Ausgabenliste.",
   "windows": {
-    "version": "1.7.0",
+    "version": "1.8.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "1283ddc725af0bc33442d8192cd86b09f07050b09903e394fda0013d6f77ec61"
+    "sha256": "2ed7cd11731389ebc14c834b7f49d7aa252a6c6996462b4e25be3ea7edae0cc5"
   },
   "android": {
-    "versionCode": 9,
-    "versionName": "1.8",
+    "versionCode": 10,
+    "versionName": "1.9",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "94e17622e48f3c7e108e529d256ecbf0fc73ce3b92badae8a2d6c6b03b0c59c3"
+    "sha256": "e08a2a18c70cf685801091c32586ec189971acad90ffe23f9edb99a6786f39f1"
   }
 }

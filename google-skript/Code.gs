@@ -77,7 +77,26 @@ function doPost(e) {
     }
 
     if (req.action === 'list') {
-      return out({ ok: true, list: belegListe().list });
+      return out({ ok: true, list: belegListe().list, exp: jsonDatei('Ausgaben.json').list });
+    }
+
+    if (req.action === 'expense') {
+      const e = req.e || {};
+      if (!e.id) return out({ ok: false, error: 'Ungültige Ausgabe.' });
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        const d = jsonDatei('Ausgaben.json');
+        let list = d.list.filter(x => x.id !== String(e.id));
+        if (req.op === 'add') list.push({
+          id: String(e.id).slice(0, 40), date: String(e.date || '').slice(0, 10), d: String(e.d || '').slice(0, 200),
+          cat: String(e.cat || '').slice(0, 60), amt: Number(e.amt) || 0
+        });
+        jsonSpeichern(d, list);
+      } finally {
+        lock.releaseLock();
+      }
+      return out({ ok: true });
     }
 
     return out({ ok: false, error: 'Unbekannte Aktion.' });
@@ -115,7 +134,7 @@ function belegEintragen(m, url) {
     const e = {
       t: m.t === 'A' ? 'A' : 'R', no: String(m.no || '').slice(0, 40), date: String(m.date || '').slice(0, 10),
       cust: String(m.cust || '').slice(0, 120), net: Number(m.net) || 0, vat: Number(m.vat) || 0,
-      gross: Number(m.gross) || 0, url: url
+      gross: Number(m.gross) || 0, cost: m.cost == null ? null : Number(m.cost) || 0, url: url
     };
     const list = b.list.filter(x => !(x.t === e.t && x.no === e.no));
     list.push(e);
@@ -124,4 +143,20 @@ function belegEintragen(m, url) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Allgemeine JSON-Liste im Ordner Reifenservice (z.B. Ausgaben.json). */
+function jsonDatei(name) {
+  const f = ordner('Reifenservice');
+  const it = f.getFilesByName(name);
+  if (!it.hasNext()) return { file: null, folder: f, name: name, list: [] };
+  const file = it.next();
+  let list = [];
+  try { list = JSON.parse(file.getBlob().getDataAsString()) || []; } catch (e) { list = []; }
+  return { file: file, folder: f, name: name, list: list };
+}
+
+function jsonSpeichern(d, list) {
+  const txt = JSON.stringify(list);
+  if (d.file) d.file.setContent(txt); else d.folder.createFile(d.name, txt, 'application/json');
 }
