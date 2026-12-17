@@ -1,5 +1,5 @@
 {
-  "notes": "Neu in 1.3: neues App-Symbol mit dem Reifenservice-Logo.",
-  "windows": {"version": "1.3.0", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe", "sha256": "d1a7b2697fbb43c28fa20f4328e0476fb6f18c7b44045d6f921696bf3244e680"},
-  "android": {"versionCode": 4, "versionName": "1.3", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk", "sha256": "d43b31c2356c37d505ab1487f8ed8e6a1880b81320fd5c6c0448860af53c8ea6"}
+  "notes": "Neu in 1.4: Angebote und Rechnungen mit PDF-Ablage in Google Drive und E-Mail-Entwurf in Gmail.",
+  "windows": {"version": "1.4.0", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe", "sha256": "a7b5106be822e86a19097a760f2a43f1138bb69951e1fd2ccd05e772f7334989"},
+  "android": {"versionCode": 5, "versionName": "1.4", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk", "sha256": "d57cbc4d699033c17d5cfe011faaaa5d12acf8dac3dd204da9dbb43e183b8b50"}
 }
