@@ -72,7 +72,12 @@ function doPost(e) {
         });
         draft = true;
       }
+      if (req.meta) belegEintragen(req.meta, file.getUrl());
       return out({ ok: true, fileUrl: file.getUrl(), draft: draft });
+    }
+
+    if (req.action === 'list') {
+      return out({ ok: true, list: belegListe().list });
     }
 
     return out({ ok: false, error: 'Unbekannte Aktion.' });
@@ -89,4 +94,34 @@ function ordner(pfad) {
     f = it.hasNext() ? it.next() : f.createFolder(teil);
   });
   return f;
+}
+
+/** Belegliste (für Monats- und Jahresübersicht) als JSON-Datei in Drive: Reifenservice/Belegliste.json */
+function belegListe() {
+  const f = ordner('Reifenservice');
+  const it = f.getFilesByName('Belegliste.json');
+  if (!it.hasNext()) return { file: null, folder: f, list: [] };
+  const file = it.next();
+  let list = [];
+  try { list = JSON.parse(file.getBlob().getDataAsString()) || []; } catch (e) { list = []; }
+  return { file: file, folder: f, list: list };
+}
+
+function belegEintragen(m, url) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const b = belegListe();
+    const e = {
+      t: m.t === 'A' ? 'A' : 'R', no: String(m.no || '').slice(0, 40), date: String(m.date || '').slice(0, 10),
+      cust: String(m.cust || '').slice(0, 120), net: Number(m.net) || 0, vat: Number(m.vat) || 0,
+      gross: Number(m.gross) || 0, url: url
+    };
+    const list = b.list.filter(x => !(x.t === e.t && x.no === e.no));
+    list.push(e);
+    const txt = JSON.stringify(list);
+    if (b.file) b.file.setContent(txt); else b.folder.createFile('Belegliste.json', txt, 'application/json');
+  } finally {
+    lock.releaseLock();
+  }
 }

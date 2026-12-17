@@ -1,14 +1,14 @@
 {
-  "notes": "Neu: E-Mail-Anschreiben nach Vorlage, Anlass (z.B. Reifenwechsel und -einlagerung) je Rechnung/Angebot wählbar.",
+  "notes": "Neu: Reiter Übersicht mit Monatsbelegen, Jahresdiagramm und CSV-Export für den Steuerberater.",
   "windows": {
-    "version": "1.6.0",
+    "version": "1.7.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "8b36e9ab99bc622fbe04ad5c4f932589a419241ce421031aeb71d53eea05fd89"
+    "sha256": "1283ddc725af0bc33442d8192cd86b09f07050b09903e394fda0013d6f77ec61"
   },
   "android": {
-    "versionCode": 8,
-    "versionName": "1.7",
+    "versionCode": 9,
+    "versionName": "1.8",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "447ce5f27adf6227fafbed0af3d12cee892dcc30c66bedd363c4e07de2b9f1d5"
+    "sha256": "94e17622e48f3c7e108e529d256ecbf0fc73ce3b92badae8a2d6c6b03b0c59c3"
   }
 }
