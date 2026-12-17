@@ -1,14 +1,14 @@
 {
-  "notes": "Neu: PDF-Vorschau auf Android öffnet sich im PDF-Betrachter des Handys.",
+  "notes": "Neu: E-Mail-Anschreiben nach Vorlage, Anlass (z.B. Reifenwechsel und -einlagerung) je Rechnung/Angebot wählbar.",
   "windows": {
-    "version": "1.5.0",
+    "version": "1.6.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "78e9158ed7f71857b83a76afa25c8a4cc12564ee2a51f80de1d61c9ec1bb69f9"
+    "sha256": "8b36e9ab99bc622fbe04ad5c4f932589a419241ce421031aeb71d53eea05fd89"
   },
   "android": {
-    "versionCode": 7,
-    "versionName": "1.6",
+    "versionCode": 8,
+    "versionName": "1.7",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "512fd94af92cf3fa35da33ce0a86a3fa836db71c16c4edec272926e199632e90"
+    "sha256": "447ce5f27adf6227fafbed0af3d12cee892dcc30c66bedd363c4e07de2b9f1d5"
   }
 }
