@@ -1,5 +1,14 @@
 {
-  "notes": "Neu in 1.5: Angebote und Rechnungen im Layout deiner bisherigen Rechnung, mit Anrede und Textzeilen.",
-  "windows": {"version": "1.5.0", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe", "sha256": "78e9158ed7f71857b83a76afa25c8a4cc12564ee2a51f80de1d61c9ec1bb69f9"},
-  "android": {"versionCode": 6, "versionName": "1.5", "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk", "sha256": "7d454d45889edd6a71fecc441073138067b607027fb3e78f886f9f4c718ab55f"}
+  "notes": "Neu: PDF-Vorschau auf Android öffnet sich im PDF-Betrachter des Handys.",
+  "windows": {
+    "version": "1.5.0",
+    "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
+    "sha256": "78e9158ed7f71857b83a76afa25c8a4cc12564ee2a51f80de1d61c9ec1bb69f9"
+  },
+  "android": {
+    "versionCode": 7,
+    "versionName": "1.6",
+    "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
+    "sha256": "512fd94af92cf3fa35da33ce0a86a3fa836db71c16c4edec272926e199632e90"
+  }
 }
