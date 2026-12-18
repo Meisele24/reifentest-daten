@@ -77,7 +77,39 @@ function doPost(e) {
     }
 
     if (req.action === 'list') {
-      return out({ ok: true, list: belegListe().list, exp: jsonDatei('Ausgaben.json').list });
+      // Belege, deren PDF in Drive gelöscht wurde (Papierkorb oder endgültig), fallen aus der Liste
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      let list, gone = [];
+      try {
+        const b = belegListe();
+        list = b.list.filter(x => {
+          if (dateiDa(x.url)) return true;
+          gone.push({ t: x.t, no: x.no });
+          return false;
+        });
+        if (gone.length && b.file) b.file.setContent(JSON.stringify(list));
+      } finally {
+        lock.releaseLock();
+      }
+      return out({ ok: true, list: list, gone: gone, exp: jsonDatei('Ausgaben.json').list });
+    }
+
+    if (req.action === 'delete') {
+      // Beleg löschen: PDF in den Drive-Papierkorb (30 Tage wiederherstellbar), Eintrag aus der Belegliste
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      let trashed = false;
+      try {
+        const b = belegListe();
+        const t = req.t === 'A' ? 'A' : 'R', no = String(req.no || '');
+        b.list.filter(x => x.t === t && x.no === no).forEach(x => { if (inPapierkorb(x.url)) trashed = true; });
+        const list = b.list.filter(x => !(x.t === t && x.no === no));
+        if (b.file) b.file.setContent(JSON.stringify(list));
+      } finally {
+        lock.releaseLock();
+      }
+      return out({ ok: true, trashed: trashed });
     }
 
     if (req.action === 'expense') {
@@ -136,6 +168,8 @@ function belegEintragen(m, url) {
       cust: String(m.cust || '').slice(0, 120), net: Number(m.net) || 0, vat: Number(m.vat) || 0,
       gross: Number(m.gross) || 0, cost: m.cost == null ? null : Number(m.cost) || 0, url: url
     };
+    // Wird ein Beleg mit gleicher Nummer neu gespeichert (Korrektur), wandert das alte PDF in den Papierkorb
+    b.list.filter(x => x.t === e.t && x.no === e.no && x.url && x.url !== url).forEach(x => inPapierkorb(x.url));
     const list = b.list.filter(x => !(x.t === e.t && x.no === e.no));
     list.push(e);
     const txt = JSON.stringify(list);
@@ -143,6 +177,24 @@ function belegEintragen(m, url) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function dateiId(url) {
+  const m = /\/d\/([\w-]{20,})/.exec(String(url || '')) || /[?&]id=([\w-]{20,})/.exec(String(url || ''));
+  return m ? m[1] : null;
+}
+
+/** true, solange das PDF in Drive existiert und nicht im Papierkorb liegt. Ohne erkennbare Datei-ID: true. */
+function dateiDa(url) {
+  const id = dateiId(url);
+  if (!id) return true;
+  try { return !DriveApp.getFileById(id).isTrashed(); } catch (e) { return false; }
+}
+
+function inPapierkorb(url) {
+  const id = dateiId(url);
+  if (!id) return false;
+  try { DriveApp.getFileById(id).setTrashed(true); return true; } catch (e) { return false; }
 }
 
 /** Allgemeine JSON-Liste im Ordner Reifenservice (z.B. Ausgaben.json). */
