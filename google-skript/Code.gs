@@ -64,16 +64,18 @@ function doPost(e) {
       const name = String(req.filename).replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 150);
       const blob = Utilities.newBlob(Utilities.base64Decode(req.pdf), 'application/pdf', name);
       const file = folder.createFile(blob);
-      let draft = false;
+      let draft = false, draftId = null;
       if (req.to && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(req.to)) {
-        GmailApp.createDraft(req.to, req.subject || name, req.body || '', {
+        const d = GmailApp.createDraft(req.to, req.subject || name, req.body || '', {
           attachments: [file.getBlob()],
           name: req.fromName || undefined
         });
         draft = true;
+        try { draftId = d.getId(); } catch (e) {}
       }
-      if (req.meta) belegEintragen(req.meta, file.getUrl());
-      return out({ ok: true, fileUrl: file.getUrl(), draft: draft });
+      let old = null;
+      if (req.meta) old = belegEintragen(req.meta, file.getUrl(), draftId);
+      return out({ ok: true, fileUrl: file.getUrl(), draft: draft, oldDraft: old });
     }
 
     if (req.action === 'list') {
@@ -99,17 +101,21 @@ function doPost(e) {
       // Beleg löschen: PDF in den Drive-Papierkorb (30 Tage wiederherstellbar), Eintrag aus der Belegliste
       const lock = LockService.getScriptLock();
       lock.waitLock(20000);
-      let trashed = false;
+      let trashed = false, mail = null;
       try {
         const b = belegListe();
         const t = req.t === 'A' ? 'A' : 'R', no = String(req.no || '');
-        b.list.filter(x => x.t === t && x.no === no).forEach(x => { if (inPapierkorb(x.url)) trashed = true; });
+        b.list.filter(x => x.t === t && x.no === no).forEach(x => {
+          if (inPapierkorb(x.url)) trashed = true;
+          const r = entwurfWeg(x.draft);
+          if (r) mail = r;
+        });
         const list = b.list.filter(x => !(x.t === t && x.no === no));
         if (b.file) b.file.setContent(JSON.stringify(list));
       } finally {
         lock.releaseLock();
       }
-      return out({ ok: true, trashed: trashed });
+      return out({ ok: true, trashed: trashed, mail: mail });
     }
 
     if (req.action === 'expense') {
@@ -158,7 +164,8 @@ function belegListe() {
   return { file: file, folder: f, list: list };
 }
 
-function belegEintragen(m, url) {
+function belegEintragen(m, url, draftId) {
+  let old = null;
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -166,10 +173,16 @@ function belegEintragen(m, url) {
     const e = {
       t: m.t === 'A' ? 'A' : 'R', no: String(m.no || '').slice(0, 40), date: String(m.date || '').slice(0, 10),
       cust: String(m.cust || '').slice(0, 120), net: Number(m.net) || 0, vat: Number(m.vat) || 0,
-      gross: Number(m.gross) || 0, cost: m.cost == null ? null : Number(m.cost) || 0, url: url
+      gross: Number(m.gross) || 0, cost: m.cost == null ? null : Number(m.cost) || 0, url: url,
+      draft: draftId || null
     };
     // Wird ein Beleg mit gleicher Nummer neu gespeichert (Korrektur), wandert das alte PDF in den Papierkorb
-    b.list.filter(x => x.t === e.t && x.no === e.no && x.url && x.url !== url).forEach(x => inPapierkorb(x.url));
+    // und der alte, noch nicht verschickte E-Mail-Entwurf wird verworfen
+    b.list.filter(x => x.t === e.t && x.no === e.no && x.url && x.url !== url).forEach(x => {
+      inPapierkorb(x.url);
+      const r = entwurfWeg(x.draft);
+      if (r) old = r;
+    });
     const list = b.list.filter(x => !(x.t === e.t && x.no === e.no));
     list.push(e);
     const txt = JSON.stringify(list);
@@ -177,6 +190,7 @@ function belegEintragen(m, url) {
   } finally {
     lock.releaseLock();
   }
+  return old;
 }
 
 function dateiId(url) {
@@ -189,6 +203,12 @@ function dateiDa(url) {
   const id = dateiId(url);
   if (!id) return true;
   try { return !DriveApp.getFileById(id).isTrashed(); } catch (e) { return false; }
+}
+
+/** Verwirft einen noch nicht verschickten Gmail-Entwurf. 'removed' = verworfen, 'gone' = kein Entwurf mehr da (vermutlich verschickt), null = keiner bekannt. */
+function entwurfWeg(id) {
+  if (!id) return null;
+  try { GmailApp.getDraft(id).deleteDraft(); return 'removed'; } catch (e) { return 'gone'; }
 }
 
 function inPapierkorb(url) {

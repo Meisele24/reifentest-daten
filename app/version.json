@@ -1,14 +1,14 @@
 {
-  "notes": "Belege löschen: im Archiv per Knopf (PDF kommt in den Drive-Papierkorb). In Drive gelöschte Rechnungen verschwinden automatisch aus Übersicht und Gewinn. Neuer Google-Skript-Code nötig.",
+  "notes": "Beim Löschen oder Korrigieren eines Belegs wird der alte, noch nicht verschickte E-Mail-Entwurf verworfen. War die Mail schon verschickt, weist die App darauf hin. Neuer Google-Skript-Code nötig.",
   "windows": {
-    "version": "1.9.3",
+    "version": "1.9.4",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "b48bcc633683317eac88ac93957a0a5267edcfdc0b81b247a684d2f11ab09717"
+    "sha256": "887ef320f61782a539129c26e890e9b92a4d9d226880b48d3b0df2743aae27e2"
   },
   "android": {
-    "versionCode": 14,
-    "versionName": "2.3",
+    "versionCode": 15,
+    "versionName": "2.4",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "1c3d5d93a9e30700492680e7bf23284f74ad14cc2d59dbd19e7bf0f1df6b945b"
+    "sha256": "a6473cf82a35d403e040e844d9a188bc6f5531a33084d352291c45fab7853821"
   }
 }
