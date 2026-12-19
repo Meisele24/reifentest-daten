@@ -1,14 +1,14 @@
 {
-  "notes": "Beim Löschen oder Korrigieren eines Belegs wird der alte, noch nicht verschickte E-Mail-Entwurf verworfen. War die Mail schon verschickt, weist die App darauf hin. Neuer Google-Skript-Code nötig.",
+  "notes": "Neu: Reiter Termine (Eintrag in den Google-Kalender) und Datensicherung in Google Drive (auch automatisch täglich). Neuer Google-Skript-Code nötig, einmal einrichten ausführen und Kalender erlauben.",
   "windows": {
-    "version": "1.9.4",
+    "version": "2.0.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "887ef320f61782a539129c26e890e9b92a4d9d226880b48d3b0df2743aae27e2"
+    "sha256": "e86475b27718282683d6ad4a8e97f1912ef37df63b6c41394a1216e8ab490f5f"
   },
   "android": {
-    "versionCode": 15,
-    "versionName": "2.4",
+    "versionCode": 16,
+    "versionName": "2.5",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "a6473cf82a35d403e040e844d9a188bc6f5531a33084d352291c45fab7853821"
+    "sha256": "e35583a3b1e253906636fa919267f4d3570250bae6e245d66343ee460c998e0f"
   }
 }

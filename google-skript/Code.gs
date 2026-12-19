@@ -4,7 +4,9 @@
  *
  * Speichert die von der App erzeugten PDFs in Google Drive und legt
  * einen E-Mail-Entwurf in Gmail an (es wird NICHTS automatisch versendet).
- * Vergibt außerdem die fortlaufenden Angebots- und Rechnungsnummern.
+ * Vergibt außerdem die fortlaufenden Angebots- und Rechnungsnummern,
+ * sichert die App-Daten in Drive und trägt Termine in den Google-Kalender ein
+ * (ohne Einladung an den Kunden).
  *
  * Einrichtung: siehe Anleitung. Einmal die Funktion "einrichten" ausführen,
  * dann als Web-App bereitstellen (Ausführen als: Ich, Zugriff: Jeder).
@@ -20,6 +22,7 @@ function einrichten() {
   // Berechtigungen für Drive und Gmail einmal abfragen
   DriveApp.getRootFolder();
   GmailApp.getDrafts();
+  CalendarApp.getDefaultCalendar();
   Logger.log('Zugriffsschlüssel für die App (in Einstellungen > Google-Verbindung eintragen):');
   Logger.log(key);
 }
@@ -134,6 +137,71 @@ function doPost(e) {
       } finally {
         lock.releaseLock();
       }
+      return out({ ok: true });
+    }
+
+    // ---- Datensicherung: Reifenservice/Sicherungen ----
+    if (req.action === 'backup') {
+      if (!req.data || typeof req.data !== 'object') return out({ ok: false, error: 'Keine Daten.' });
+      const f = ordner('Reifenservice/Sicherungen');
+      const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd_HH-mm');
+      const name = 'Reifentest-Sicherung_' + stamp + (req.device ? '_' + String(req.device).replace(/[^\w-]+/g, '').slice(0, 20) : '') + '.json';
+      f.createFile(name, JSON.stringify({ v: 1, at: new Date().toISOString(), device: req.device || '', data: req.data }), 'application/json');
+      // nur die letzten 40 Sicherungen behalten, ältere in den Papierkorb
+      const files = [];
+      const it = f.getFiles();
+      while (it.hasNext()) { const x = it.next(); if (/^Reifentest-Sicherung_/.test(x.getName())) files.push(x); }
+      files.sort((a, b) => b.getDateCreated() - a.getDateCreated());
+      files.slice(40).forEach(x => x.setTrashed(true));
+      return out({ ok: true, name: name });
+    }
+
+    if (req.action === 'backups') {
+      const f = ordner('Reifenservice/Sicherungen');
+      const files = [];
+      const it = f.getFiles();
+      while (it.hasNext()) {
+        const x = it.next();
+        if (/^Reifentest-Sicherung_/.test(x.getName())) files.push({ id: x.getId(), name: x.getName(), at: x.getDateCreated().toISOString(), size: x.getSize() });
+      }
+      files.sort((a, b) => (a.at < b.at ? 1 : -1));
+      return out({ ok: true, list: files.slice(0, 40) });
+    }
+
+    if (req.action === 'restore') {
+      const file = DriveApp.getFileById(String(req.id || ''));
+      if (!/^Reifentest-Sicherung_/.test(file.getName())) return out({ ok: false, error: 'Das ist keine Sicherungsdatei.' });
+      const d = JSON.parse(file.getBlob().getDataAsString());
+      return out({ ok: true, data: d.data || {}, at: d.at || '' });
+    }
+
+    // ---- Termine im Google-Kalender des Firmenkontos ----
+    if (req.action === 'event') {
+      const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)$/.exec(String(req.start || ''));
+      if (!m || !req.title) return out({ ok: false, error: 'Datum, Uhrzeit oder Titel fehlt.' });
+      const start = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+      const end = new Date(start.getTime() + Math.max(5, Math.min(600, Number(req.dur) || 30)) * 60000);
+      const ev = CalendarApp.getDefaultCalendar().createEvent(String(req.title).slice(0, 200), start, end, {
+        description: String(req.desc || '').slice(0, 4000)
+      });
+      ev.setTag('reifenservice', '1');
+      if (req.pop) { try { ev.removeAllReminders(); ev.addPopupReminder(Number(req.pop) || 60); } catch (e) {} }
+      return out({ ok: true, id: ev.getId() });
+    }
+
+    if (req.action === 'events') {
+      const from = new Date(); from.setHours(0, 0, 0, 0);
+      const to = new Date(from.getTime() + Math.max(1, Math.min(365, Number(req.days) || 60)) * 86400000);
+      const list = CalendarApp.getDefaultCalendar().getEvents(from, to)
+        .filter(ev => ev.getTag('reifenservice') === '1')
+        .map(ev => ({ id: ev.getId(), title: ev.getTitle(), start: ev.getStartTime().toISOString(), end: ev.getEndTime().toISOString(), desc: ev.getDescription() }));
+      return out({ ok: true, list: list });
+    }
+
+    if (req.action === 'evdel') {
+      const ev = CalendarApp.getDefaultCalendar().getEventById(String(req.id || ''));
+      if (!ev || ev.getTag('reifenservice') !== '1') return out({ ok: false, error: 'Termin nicht gefunden.' });
+      ev.deleteEvent();
       return out({ ok: true });
     }
 
