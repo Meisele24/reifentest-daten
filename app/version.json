@@ -1,14 +1,14 @@
 {
-  "notes": "Kunden: mehrere Fahrzeuge pro Kunde (Auswahl in Rechnung und Termin) und Kunden löschen.",
+  "notes": "Kunden: neuen Kunden direkt anlegen. Kopfzeile ohne 'für Kunden'.",
   "windows": {
-    "version": "2.2.0",
+    "version": "2.3.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "66aa840cd147ebd8ab97eda7de93ea5a550e4188a5fce5c56a77467bc904b89f"
+    "sha256": "5dfeca5a63ada9d80537d1772b51134cc53085e0dfe0ce03563bf796186b03ac"
   },
   "android": {
-    "versionCode": 18,
-    "versionName": "2.7",
+    "versionCode": 19,
+    "versionName": "2.8",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "13926ceebf7166de27fa84192f3762c3ee206e2bc1edc5b20d637eed59442fed"
+    "sha256": "e2308a2ea9912ae68d9e0333cde6c5c15a5cebaada3c046b62187305e553c34f"
   }
 }
