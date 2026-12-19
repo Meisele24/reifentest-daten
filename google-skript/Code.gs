@@ -143,6 +143,20 @@ function doPost(e) {
       return out({ ok: true });
     }
 
+    // ---- Kunden-Abgleich zwischen PC und Handy: Reifenservice/Kunden.json ----
+    if (req.action === 'custs') {
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        const d = jsonDatei('Kunden.json');
+        const list = kundenMerge(d.list, Array.isArray(req.list) ? req.list : []);
+        jsonSpeichern(d, list);
+        return out({ ok: true, list: list });
+      } finally {
+        lock.releaseLock();
+      }
+    }
+
     // ---- Zahlungsstatus: bezahlt / wieder offen ----
     if (req.action === 'paid') {
       const lock = LockService.getScriptLock();
@@ -296,6 +310,40 @@ function belegEintragen(m, url, draftId) {
     lock.releaseLock();
   }
   return old;
+}
+
+/** Führt zwei Kundenlisten zusammen: je id gewinnt der neuere Stand (at); gleiche Namen werden zu einem Kunden. */
+function kundenMerge(a, b) {
+  const m = {};
+  a.concat(b).forEach(x => {
+    if (!x || !x.id) return;
+    const id = String(x.id).slice(0, 40);
+    const o = m[id];
+    if (!o || (Number(x.at) || 0) > (Number(o.at) || 0)) m[id] = x;
+  });
+  const alle = Object.keys(m).map(k => m[k]).sort((x, y) => (Number(y.at) || 0) - (Number(x.at) || 0));
+  const byName = {}, out = [];
+  const plate = p => String(p || '').toUpperCase().replace(/[\s-]/g, '');
+  alle.forEach(x => {
+    if (x.del) { out.push({ id: x.id, del: 1, n: x.n || undefined, at: Number(x.at) || 0 }); return; }
+    const n = String(x.firm || x.name || '').trim().toLowerCase();
+    if (!n) return;
+    const w = byName[n];
+    if (w) {
+      // doppelter Kunde: Fahrzeuge übernehmen, älteren Eintrag als gelöscht vermerken
+      (x.cars || []).forEach(c => { if (c && c.p && !(w.cars || []).some(v => plate(v.p) === plate(c.p))) (w.cars = w.cars || []).push(c); });
+      ['salut', 'street', 'city', 'mail', 'car', 'tel'].forEach(k => { if (!w[k] && x[k]) w[k] = String(x[k]).slice(0, 300); });
+      out.push({ id: x.id, del: 1, at: Number(x.at) || 0 });
+      return;
+    }
+    const c = {};
+    ['id', 'salut', 'name', 'firm', 'street', 'city', 'mail', 'car', 'tel'].forEach(k => c[k] = String(x[k] == null ? '' : x[k]).slice(0, 300));
+    c.cars = (Array.isArray(x.cars) ? x.cars : []).filter(v => v && v.p).slice(0, 30).map(v => ({ p: String(v.p).slice(0, 40), d: String(v.d || '').slice(0, 200) }));
+    c.at = Number(x.at) || 0;
+    byName[n] = c;
+    out.push(c);
+  });
+  return out;
 }
 
 function dateiId(url) {

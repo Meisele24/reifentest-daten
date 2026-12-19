@@ -1,14 +1,14 @@
 {
-  "notes": "Kopfzeile: Service-App für die Werkstatt.",
+  "notes": "Kunden werden jetzt über Google Drive zwischen PC und Handy abgeglichen (Kontaktdaten, Fahrzeuge, neue und gelöschte Kunden). Neuer Google-Skript-Code nötig.",
   "windows": {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "1daf1e4cc9ee1f35814719e0f356ca6f0d5e7bb9d5a0cc59da353ab9e18b0705"
+    "sha256": "7a1e3086572c3ddcf9fee81d76c60a0b5145f301d3aedb962bc88d4b55656846"
   },
   "android": {
-    "versionCode": 20,
-    "versionName": "2.9",
+    "versionCode": 21,
+    "versionName": "3.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "b26cf19ab3049cfd34c369264ecbcfec085bf78a7e9234f9ec846baa81bce53a"
+    "sha256": "aac3c926d3d580665ea3881cb8a5e38f33fb5674e3565056b3f9656b314165da"
   }
 }
