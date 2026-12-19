@@ -113,7 +113,10 @@ function doPost(e) {
           const r = entwurfWeg(x.draft);
           if (r) mail = r;
         });
+        const weg = b.list.filter(x => x.t === t && x.no === no);
         const list = b.list.filter(x => !(x.t === t && x.no === no));
+        // wird eine Stornorechnung gelöscht, gilt die ursprüngliche Rechnung wieder
+        weg.forEach(w => { if (w.storOf) list.forEach(x => { if (x.t === 'R' && x.no === w.storOf && x.stor === w.no) x.stor = null; }); });
         if (b.file) b.file.setContent(JSON.stringify(list));
       } finally {
         lock.releaseLock();
@@ -138,6 +141,36 @@ function doPost(e) {
         lock.releaseLock();
       }
       return out({ ok: true });
+    }
+
+    // ---- Zahlungsstatus: bezahlt / wieder offen ----
+    if (req.action === 'paid') {
+      const lock = LockService.getScriptLock();
+      lock.waitLock(20000);
+      try {
+        const b = belegListe();
+        const t = req.t === 'A' ? 'A' : 'R', no = String(req.no || '');
+        const p = req.pay || {};
+        const pay = { s: p.s ? 1 : 0, d: String(p.d || '').slice(0, 10), m: String(p.m || '').slice(0, 10), at: Number(p.at) || Date.now() };
+        let found = false;
+        b.list.forEach(x => { if (x.t === t && x.no === no) { x.pay = pay; found = true; } });
+        if (found && b.file) b.file.setContent(JSON.stringify(b.list));
+        return out({ ok: true, found: found });
+      } finally {
+        lock.releaseLock();
+      }
+    }
+
+    // ---- Zahlungserinnerung als Gmail-Entwurf (wird NICHT gesendet), Rechnung im Anhang ----
+    if (req.action === 'remind') {
+      if (!req.to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(req.to)) return out({ ok: false, error: 'Keine gültige E-Mail-Adresse.' });
+      const t = req.t === 'A' ? 'A' : 'R', no = String(req.no || '');
+      const e = belegListe().list.find(x => x.t === t && x.no === no);
+      const id = dateiId((e && e.url) || req.url);
+      const opts = { name: req.fromName || undefined };
+      if (id) { try { opts.attachments = [DriveApp.getFileById(id).getBlob()]; } catch (err) {} }
+      GmailApp.createDraft(req.to, String(req.subject || 'Zahlungserinnerung').slice(0, 250), String(req.body || ''), opts);
+      return out({ ok: true, attached: !!opts.attachments });
     }
 
     // ---- Datensicherung: Reifenservice/Sicherungen ----
@@ -242,8 +275,11 @@ function belegEintragen(m, url, draftId) {
       t: m.t === 'A' ? 'A' : 'R', no: String(m.no || '').slice(0, 40), date: String(m.date || '').slice(0, 10),
       cust: String(m.cust || '').slice(0, 120), net: Number(m.net) || 0, vat: Number(m.vat) || 0,
       gross: Number(m.gross) || 0, cost: m.cost == null ? null : Number(m.cost) || 0, url: url,
-      draft: draftId || null
+      draft: draftId || null, days: Number(m.days) || 0, storOf: m.storOf ? String(m.storOf).slice(0, 40) : null
     };
+    // Zahlungs- und Stornostatus einer früheren Fassung übernehmen
+    const prev = b.list.find(x => x.t === e.t && x.no === e.no);
+    if (prev) { if (prev.pay) e.pay = prev.pay; if (prev.stor) e.stor = prev.stor; }
     // Wird ein Beleg mit gleicher Nummer neu gespeichert (Korrektur), wandert das alte PDF in den Papierkorb
     // und der alte, noch nicht verschickte E-Mail-Entwurf wird verworfen
     b.list.filter(x => x.t === e.t && x.no === e.no && x.url && x.url !== url).forEach(x => {
@@ -252,6 +288,7 @@ function belegEintragen(m, url, draftId) {
       if (r) old = r;
     });
     const list = b.list.filter(x => !(x.t === e.t && x.no === e.no));
+    if (e.storOf) list.forEach(x => { if (x.t === 'R' && x.no === e.storOf) x.stor = e.no; });
     list.push(e);
     const txt = JSON.stringify(list);
     if (b.file) b.file.setContent(txt); else b.folder.createFile('Belegliste.json', txt, 'application/json');
