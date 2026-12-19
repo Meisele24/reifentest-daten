@@ -1,14 +1,14 @@
 {
-  "notes": "Kunden: neuen Kunden direkt anlegen. Kopfzeile ohne 'für Kunden'.",
+  "notes": "Kopfzeile: Service-App für die Werkstatt.",
   "windows": {
-    "version": "2.3.0",
+    "version": "2.4.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "5dfeca5a63ada9d80537d1772b51134cc53085e0dfe0ce03563bf796186b03ac"
+    "sha256": "1daf1e4cc9ee1f35814719e0f356ca6f0d5e7bb9d5a0cc59da353ab9e18b0705"
   },
   "android": {
-    "versionCode": 19,
-    "versionName": "2.8",
+    "versionCode": 20,
+    "versionName": "2.9",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "e2308a2ea9912ae68d9e0333cde6c5c15a5cebaada3c046b62187305e553c34f"
+    "sha256": "b26cf19ab3049cfd34c369264ecbcfec085bf78a7e9234f9ec846baa81bce53a"
   }
 }
