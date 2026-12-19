@@ -1,14 +1,14 @@
 {
-  "notes": "Neu: Rechnungen als bezahlt markieren, Zahlungserinnerung als Gmail-Entwurf, Stornorechnung und Reiter Kunden (Kundenakte). Neuer Google-Skript-Code nötig.",
+  "notes": "Kunden: mehrere Fahrzeuge pro Kunde (Auswahl in Rechnung und Termin) und Kunden löschen.",
   "windows": {
-    "version": "2.1.0",
+    "version": "2.2.0",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest-Vergleich-Setup.exe",
-    "sha256": "716549c5767e904dee96b3b54c9ca9a6e5b5f16f9133467770f53a78ca9e6556"
+    "sha256": "66aa840cd147ebd8ab97eda7de93ea5a550e4188a5fce5c56a77467bc904b89f"
   },
   "android": {
-    "versionCode": 17,
-    "versionName": "2.6",
+    "versionCode": 18,
+    "versionName": "2.7",
     "url": "https://raw.githubusercontent.com/Meisele24/reifentest-daten/main/app/Reifentest.apk",
-    "sha256": "482db05d03f16c4a7592b9fa41dc0fe3ab6e85ad55fb64d1cb9492e54ee910e3"
+    "sha256": "13926ceebf7166de27fa84192f3762c3ee206e2bc1edc5b20d637eed59442fed"
   }
 }
